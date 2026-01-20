@@ -101,3 +101,123 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "تصميم تطبيق ملاحظات شخصي ومذكرات يقبل رفع الصور والفيديوهات"
+
+backend:
+  - task: "Create Note API"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+        - agent: "main"
+        - comment: "POST /api/notes - Creates notes with title, content, and media (images/videos in base64)"
+
+  - task: "Get All Notes API"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+        - agent: "main"
+        - comment: "GET /api/notes - Returns all notes sorted by created_at desc"
+
+  - task: "Get Single Note API"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+        - agent: "main"
+        - comment: "GET /api/notes/{id} - Returns specific note by ID"
+
+  - task: "Update Note API"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+        - agent: "main"
+        - comment: "PUT /api/notes/{id} - Updates note title, content, media"
+
+  - task: "Delete Note API"
+    implemented: true
+    working: true
+    file: "server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+        - agent: "main"
+        - comment: "DELETE /api/notes/{id} - Deletes note by ID"
+
+frontend:
+  - task: "Notes List Screen"
+    implemented: true
+    working: true
+    file: "app/index.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+        - agent: "main"
+        - comment: "Main screen showing all notes with title, preview, media count, delete button"
+
+  - task: "Create Note Screen"
+    implemented: true
+    working: true
+    file: "app/note/create.tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+        - agent: "main"
+        - comment: "Screen for creating new notes with image/video picker, camera support"
+
+  - task: "Note Detail/Edit Screen"
+    implemented: true
+    working: true
+    file: "app/note/[id].tsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+        - agent: "main"
+        - comment: "Screen for viewing/editing notes with media viewer modal"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "Create Note API"
+    - "Get All Notes API"
+    - "Update Note API"
+    - "Delete Note API"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+    - message: "MVP تطبيق الملاحظات مكتمل. يرجى اختبار جميع endpoints الباك إند للتأكد من عملها بشكل صحيح. الواجهة الأمامية تعمل وتم التحقق منها عبر لقطات الشاشة."
